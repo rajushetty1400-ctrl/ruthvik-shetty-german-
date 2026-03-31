@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deutsch Journey — My 8 Month Tracker</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Instrument+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #08090c;
+  --s1: #111318;
+  --s2: #181b22;
+  --s3: #1f232d;
+  --b1: rgba(255,255,255,0.06);
+  --b2: rgba(255,255,255,0.11);
+  --b3: rgba(255,255,255,0.18);
+  --tx: #e4e2dc;
+  --mu: #5c5f6b;
+  --mu2: #8a8d99;
+  --acc: #f0c040;
+  --acc2: rgba(240,192,64,0.15);
+  --grn: #3ecf8e;
+  --grn2: rgba(62,207,142,0.08);
+  --red: #f87171;
+  --blu: #60a5fa;
+  --prp: #a78bfa;
+  --a1c: #f0c040;
+  --a2c: #fb923c;
+  --b1c: #60a5fa;
+  --b2c: #c084fc;
+  --font-h: 'Syne', sans-serif;
+  --font-b: 'Instrument Sans', sans-serif;
+  --r: 14px;
+  --r2: 18px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--tx);font-family:var(--font-b);font-size:14px;line-height:1.6;min-height:100vh;}
+body::after{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");opacity:0.03;pointer-events:none;z-index:9999;}
+
+.app{display:flex;min-height:100vh;}
+
+/* SIDEBAR */
+.sidebar{width:230px;flex-shrink:0;background:var(--s1);border-right:1px solid var(--b1);padding:24px 0;position:sticky;top:0;height:100vh;overflow-y:auto;display:flex;flex-direction:column;}
+.logo{padding:0 20px 24px;border-bottom:1px solid var(--b1);margin-bottom:12px;}
+.logo-flag{font-size:26px;margin-bottom:4px;}
+.logo-name{font-family:var(--font-h);font-size:17px;font-weight:800;letter-spacing:-0.5px;}
+.logo-name span{color:var(--acc);}
+.logo-sub{font-size:10px;color:var(--mu);letter-spacing:1.2px;text-transform:uppercase;margin-top:2px;}
+.nav{padding:0 10px;flex:1;}
+.nav-item{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;cursor:pointer;font-size:13px;font-weight:500;color:var(--mu2);transition:all 0.15s;margin-bottom:2px;border:none;background:none;width:100%;text-align:left;font-family:var(--font-b);}
+.nav-item:hover{background:var(--b1);color:var(--tx);}
+.nav-item.active{background:var(--acc2);color:var(--acc);}
+.nav-icon{font-size:15px;width:20px;text-align:center;}
+.sidebar-bottom{padding:16px 20px;border-top:1px solid var(--b1);margin-top:auto;}
+.streak-box{background:var(--s2);border:1px solid var(--b1);border-radius:12px;padding:12px 14px;display:flex;align-items:center;gap:8px;}
+.streak-fire{font-size:20px;}
+.streak-num{font-family:var(--font-h);font-size:22px;font-weight:800;color:var(--acc);letter-spacing:-1px;}
+.streak-lbl{font-size:10px;color:var(--mu);}
+
+/* CONTENT */
+.content{flex:1;overflow-y:auto;min-width:0;}
+.page{display:none;padding:28px 36px 60px;max-width:980px;}
+.page.active{display:block;animation:fadeUp 0.3s ease both;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:translateY(0);}}
+
+/* PAGE HEADER */
+.ph{margin-bottom:28px;padding-bottom:20px;border-bottom:1px solid var(--b1);display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;}
+.ph-title{font-family:var(--font-h);font-size:28px;font-weight:800;letter-spacing:-1px;line-height:1;margin-bottom:4px;}
+.ph-sub{font-size:12px;color:var(--mu2);}
+.ph-right{text-align:right;font-size:12px;color:var(--mu2);}
+.ph-day{font-family:var(--font-h);font-size:22px;font-weight:700;color:var(--tx);letter-spacing:-0.5px;display:block;line-height:1.1;}
+
+/* TODAY */
+.today-layout{display:grid;grid-template-columns:1fr 300px;gap:16px;align-items:start;}
+.sessions{display:flex;flex-direction:column;gap:10px;}
+.session-block{background:var(--s1);border:1px solid var(--b1);border-radius:var(--r2);overflow:hidden;}
+.session-hd{padding:13px 18px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--b1);}
+.s-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0;}
+.s-name{font-family:var(--font-h);font-size:14px;font-weight:700;}
+.s-time{margin-left:auto;font-size:11px;color:var(--mu2);background:var(--s2);padding:3px 9px;border-radius:20px;}
+.s-tasks{padding:10px;display:flex;flex-direction:column;gap:5px;}
+.task-row{display:flex;align-items:center;gap:11px;padding:10px 13px;background:var(--s2);border-radius:9px;cursor:pointer;transition:all 0.15s;border:1px solid transparent;user-select:none;}
+.task-row:hover{border-color:var(--b2);background:var(--s3);}
+.task-row.done{border-color:rgba(62,207,142,0.2);}
+.task-cb{width:19px;height:19px;border-radius:6px;border:1.5px solid var(--b3);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:10px;transition:all 0.2s;}
+.task-row.done .task-cb{background:var(--grn);border-color:var(--grn);color:#000;font-weight:700;}
+.task-lbl{flex:1;font-size:13px;font-weight:500;}
+.task-row.done .task-lbl{color:var(--mu);text-decoration:line-through;}
+.task-mins{font-size:11px;color:var(--mu);white-space:nowrap;}
+
+/* SIDE PANEL */
+.side-panel{display:flex;flex-direction:column;gap:10px;}
+.panel-card{background:var(--s1);border:1px solid var(--b1);border-radius:var(--r2);padding:18px;}
+.panel-title{font-size:10px;text-transform:uppercase;letter-spacing:1.5px;color:var(--mu);font-weight:600;margin-bottom:12px;}
+
+/* RING */
+.ring-wrap{display:flex;flex-direction:column;align-items:center;gap:10px;}
+.ring-container{position:relative;width:110px;height:110px;}
+.ring-container svg{transform:rotate(-90deg);}
+.ring-bg{fill:none;stroke:var(--s3);stroke-width:9;}
+.ring-fill{fill:none;stroke:var(--grn);stroke-width:9;stroke-linecap:round;stroke-dasharray:310.8;stroke-dashoffset:310.8;transition:stroke-dashoffset 0.8s cubic-bezier(0.34,1.56,0.64,1);}
+.ring-label{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+.ring-pct{font-family:var(--font-h);font-size:24px;font-weight:800;letter-spacing:-1px;color:var(--grn);line-height:1;}
+.ring-sub{font-size:9px;color:var(--mu);}
+.tasks-sum{font-size:12px;color:var(--mu2);text-align:center;}
+.tasks-sum strong{color:var(--tx);font-weight:600;}
+
+/* RESOURCE LINKS */
+.res-links{display:flex;flex-direction:column;gap:5px;}
+.res-link{display:flex;align-items:center;gap:9px;padding:9px 11px;background:var(--s2);border-radius:9px;text-decoration:none;color:var(--tx);font-size:12px;font-weight:500;transition:all 0.15s;border:1px solid transparent;}
+.res-link:hover{border-color:var(--b2);}
+.res-link .rl-icon{font-size:14px;}
+.res-free{margin-left:auto;font-size:9px;padding:2px 6px;border-radius:20px;background:rgba(62,207,142,0.1);color:var(--grn);border:1px solid rgba(62,207,142,0.2);}
+
+/* LEVEL CARD */
+.level-badge{font-family:var(--font-h);font-size:12px;font-weight:700;padding:3px 11px;border-radius:99px;border:1.5px solid;display:inline-block;margin-bottom:8px;}
+.phase-a1{background:rgba(240,192,64,0.1);color:var(--a1c);border-color:rgba(240,192,64,0.3);}
+.phase-a2{background:rgba(251,146,60,0.1);color:var(--a2c);border-color:rgba(251,146,60,0.3);}
+.phase-b1{background:rgba(96,165,250,0.1);color:var(--b1c);border-color:rgba(96,165,250,0.3);}
+.phase-b2{background:rgba(192,132,252,0.1);color:var(--b2c);border-color:rgba(192,132,252,0.3);}
+.level-bar-wrap{height:7px;background:var(--s3);border-radius:99px;overflow:hidden;margin:8px 0 5px;}
+.level-bar-fill{height:100%;border-radius:99px;transition:width 0.8s ease;}
+.level-days{font-size:11px;color:var(--mu2);}
+
+/* CALENDAR */
+.months-strip{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin-bottom:20px;}
+.mini-mo{background:var(--s1);border:1px solid var(--b1);border-radius:11px;padding:8px 6px;cursor:pointer;transition:all 0.15s;text-align:center;}
+.mini-mo:hover{border-color:var(--b2);}
+.mini-mo.act{border-color:var(--acc);background:var(--acc2);}
+.mini-mo-name{font-size:10px;font-weight:600;color:var(--mu2);text-transform:uppercase;letter-spacing:0.7px;margin-bottom:4px;}
+.mini-mo.act .mini-mo-name{color:var(--acc);}
+.mini-mo-bar{height:3px;border-radius:99px;background:var(--b2);overflow:hidden;}
+.mini-mo-fill{height:100%;border-radius:99px;background:var(--grn);transition:width 0.5s ease;}
+.mini-mo-pct{font-size:11px;font-weight:700;font-family:var(--font-h);color:var(--grn);margin-top:3px;}
+
+.cal-controls{display:flex;align-items:center;gap:10px;margin-bottom:18px;flex-wrap:wrap;}
+.cal-nav{display:flex;align-items:center;gap:7px;}
+.cal-btn{width:32px;height:32px;border-radius:9px;background:var(--s2);border:1px solid var(--b2);color:var(--tx);font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.15s;}
+.cal-btn:hover{background:var(--s3);}
+.cal-month-lbl{font-family:var(--font-h);font-size:17px;font-weight:700;min-width:170px;text-align:center;}
+.cal-phase{padding:4px 13px;border-radius:99px;font-size:11px;font-weight:600;border:1px solid;}
+
+.cal-grid{background:var(--s1);border:1px solid var(--b1);border-radius:var(--r2);overflow:hidden;}
+.cal-wds{display:grid;grid-template-columns:repeat(7,1fr);background:var(--s2);border-bottom:1px solid var(--b1);}
+.cal-wd{padding:10px 0;text-align:center;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:1px;color:var(--mu);}
+.cal-days{display:grid;grid-template-columns:repeat(7,1fr);}
+.cal-day{min-height:80px;border-right:1px solid var(--b1);border-bottom:1px solid var(--b1);padding:8px;cursor:pointer;transition:background 0.1s;position:relative;display:flex;flex-direction:column;gap:4px;}
+.cal-day:nth-child(7n){border-right:none;}
+.cal-day.empty{cursor:default;}
+.cal-day:not(.empty):not(.future-d):hover{background:var(--s2);}
+.cal-day.future-d{opacity:0.25;cursor:default;pointer-events:none;}
+.cal-day.today-d{background:rgba(240,192,64,0.04);}
+.cal-day.today-d .cal-dn{color:var(--acc);}
+.cal-day.studied-d{background:var(--grn2);}
+.cal-dn{font-family:var(--font-h);font-size:14px;font-weight:700;line-height:1;}
+.cal-dots{display:flex;gap:3px;flex-wrap:wrap;}
+.c-dot{width:5px;height:5px;border-radius:50%;background:var(--b3);}
+.c-dot.done{background:var(--grn);}
+.cal-check{position:absolute;top:7px;right:7px;width:17px;height:17px;border-radius:50%;border:1.5px solid var(--b3);display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;}
+.cal-day.studied-d .cal-check{background:var(--grn);border-color:var(--grn);color:#000;}
+.today-dot{width:5px;height:5px;border-radius:50%;background:var(--acc);position:absolute;bottom:7px;right:7px;}
+.cal-legend{display:flex;gap:18px;margin-top:14px;flex-wrap:wrap;}
+.leg-item{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--mu2);}
+.leg-dot{width:9px;height:9px;border-radius:3px;}
+
+/* PROGRESS */
+.top-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:24px;}
+.ts-card{background:var(--s1);border:1px solid var(--b1);border-radius:var(--r);padding:16px 18px;}
+.ts-lbl{font-size:10px;text-transform:uppercase;letter-spacing:1.3px;color:var(--mu);font-weight:600;margin-bottom:7px;}
+.ts-val{font-family:var(--font-h);font-size:30px;font-weight:800;letter-spacing:-1.5px;line-height:1;}
+.ts-sub{font-size:11px;color:var(--mu2);margin-top:2px;}
+
+.prog-blocks{display:flex;flex-direction:column;gap:16px;}
+.prog-card{background:var(--s1);border:1px solid var(--b1);border-radius:var(--r2);overflow:hidden;}
+.prog-card-hd{padding:16px 20px;display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--b1);}
+.prog-card-title{font-family:var(--font-h);font-size:15px;font-weight:700;}
+.prog-card-mo{margin-left:auto;font-size:11px;color:var(--mu2);}
+.prog-card-body{padding:18px 20px;}
+.big-bar{height:9px;background:var(--s3);border-radius:99px;overflow:hidden;margin-bottom:8px;}
+.big-bar-fill{height:100%;border-radius:99px;transition:width 0.8s ease;}
+.big-bar-stats{display:flex;justify-content:space-between;font-size:11px;color:var(--mu2);}
+.big-bar-stats strong{color:var(--tx);font-weight:600;}
+.skills-list{display:flex;flex-direction:column;gap:6px;margin-top:14px;}
+.skill-item{display:flex;align-items:center;gap:11px;padding:10px 12px;background:var(--s2);border-radius:9px;font-size:12px;}
+.sk-name{flex:1;font-weight:500;}
+.sk-bar{width:90px;height:4px;background:var(--s3);border-radius:99px;overflow:hidden;}
+.sk-fill{height:100%;border-radius:99px;background:var(--grn);}
+.sk-pct{font-size:11px;color:var(--mu2);min-width:30px;text-align:right;}
+
+/* HEATMAP */
+.heatmap-wrap{margin-top:24px;background:var(--s1);border:1px solid var(--b1);border-radius:var(--r2);padding:20px;}
+.hm-grid{display:flex;gap:3px;flex-wrap:wrap;margin-top:10px;}
+.hm-cell{width:13px;height:13px;border-radius:2px;background:var(--s3);}
+.hm-cell.s1{background:rgba(62,207,142,0.2);}
+.hm-cell.s2{background:rgba(62,207,142,0.45);}
+.hm-cell.s3{background:rgba(62,207,142,0.7);}
+.hm-cell.s4{background:var(--grn);}
+.hm-legend{display:flex;align-items:center;gap:6px;margin-top:10px;font-size:11px;color:var(--mu2);}
+
+/* SETTINGS */
+.settings-section{margin-bottom:24px;}
+.settings-section-title{font-size:10px;text-transform:uppercase;letter-spacing:1.5px;color:var(--mu);font-weight:600;margin-bottom:12px;}
+.settings-card{background:var(--s1);border:1px solid var(--b1);border-radius:var(--r2);padding:20px;display:flex;flex-direction:column;gap:16px;}
+.setting-row{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;}
+.setting-label{font-size:13px;font-weight:500;}
+.setting-desc{font-size:11px;color:var(--mu2);margin-top:2px;}
+.level-selector{display:flex;gap:6px;flex-wrap:wrap;}
+.level-btn{padding:7px 18px;border-radius:99px;border:1.5px solid var(--b2);background:transparent;color:var(--mu2);font-size:12px;font-weight:600;cursor:pointer;font-family:var(--font-b);transition:all 0.15s;}
+.level-btn:hover{border-color:var(--b3);color:var(--tx);}
+.level-btn.sel-a1{background:rgba(240,192,64,0.15);color:var(--a1c);border-color:rgba(240,192,64,0.5);}
+.level-btn.sel-a2{background:rgba(251,146,60,0.15);color:var(--a2c);border-color:rgba(251,146,60,0.5);}
+.level-btn.sel-b1{background:rgba(96,165,250,0.15);color:var(--b1c);border-color:rgba(96,165,250,0.5);}
+.level-btn.sel-b2{background:rgba(192,132,252,0.15);color:var(--b2c);border-color:rgba(192,132,252,0.5);}
+.date-input{background:var(--s2);border:1px solid var(--b2);border-radius:9px;padding:8px 12px;color:var(--tx);font-size:13px;font-family:var(--font-b);outline:none;cursor:pointer;}
+.date-input:focus{border-color:var(--acc);}
+.save-btn{padding:10px 24px;background:var(--acc);color:#000;border:none;border-radius:10px;font-weight:700;font-size:13px;cursor:pointer;font-family:var(--font-b);transition:all 0.15s;}
+.save-btn:hover{opacity:0.85;}
+.save-btn:active{transform:scale(0.97);}
+.settings-info{background:var(--s2);border:1px solid var(--b1);border-radius:var(--r);padding:14px 16px;font-size:12px;color:var(--mu2);line-height:1.6;}
+.settings-info strong{color:var(--tx);}
+.reset-btn{padding:9px 18px;background:transparent;color:var(--red);border:1.5px solid rgba(248,113,113,0.3);border-radius:10px;font-size:12px;font-weight:600;cursor:pointer;font-family:var(--font-b);transition:all 0.15s;}
+.reset-btn:hover{background:rgba(248,113,113,0.08);}
+
+.toast{position:fixed;bottom:20px;right:20px;background:var(--s2);border:1px solid var(--b2);border-radius:12px;padding:11px 16px;font-size:13px;font-weight:500;color:var(--tx);z-index:10000;transform:translateY(70px);opacity:0;transition:all 0.3s cubic-bezier(0.34,1.56,0.64,1);display:flex;align-items:center;gap:9px;max-width:260px;box-shadow:0 8px 32px rgba(0,0,0,0.5);}
+.toast.show{transform:translateY(0);opacity:1;}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:3px;}
+::-webkit-scrollbar-track{background:transparent;}
+::-webkit-scrollbar-thumb{background:var(--b2);border-radius:99px;}
+
+/* MOBILE BOTTOM NAV */
+.mobile-nav{display:none;position:fixed;bottom:0;left:0;right:0;background:var(--s1);border-top:1px solid var(--b2);z-index:1000;padding:6px 0 10px;}
+.mobile-nav-inner{display:flex;justify-content:space-around;align-items:center;}
+.mob-btn{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 16px;border:none;background:none;color:var(--mu2);font-size:10px;font-weight:600;font-family:var(--font-b);cursor:pointer;border-radius:10px;transition:all 0.15s;letter-spacing:0.5px;text-transform:uppercase;}
+.mob-btn .mob-icon{font-size:20px;line-height:1;}
+.mob-btn.active{color:var(--acc);}
+@media(max-width:720px){
+  .sidebar{display:none;}
+  .mobile-nav{display:block;}
+  .page{padding:16px 14px 80px;}
+  .today-layout{grid-template-columns:1fr;}
+  .top-stats{grid-template-columns:1fr 1fr;}
+  .months-strip{grid-template-columns:repeat(4,1fr);}
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="logo">
+    <div class="logo-flag">🇩🇪</div>
+    <div class="logo-name">Deutsch<span>Go</span></div>
+    <div class="logo-sub" id="logo-sub">A1 → B2 in 8 Months</div>
+  </div>
+  <nav class="nav">
+    <button class="nav-item active" onclick="showPage('today')"><span class="nav-icon">☀️</span>Today</button>
+    <button class="nav-item" onclick="showPage('calendar')"><span class="nav-icon">📅</span>Calendar</button>
+    <button class="nav-item" onclick="showPage('progress')"><span class="nav-icon">📊</span>Progress</button>
+    <button class="nav-item" onclick="showPage('settings')"><span class="nav-icon">⚙️</span>Settings</button>
+  </nav>
+  <div class="sidebar-bottom">
+    <div class="streak-box">
+      <div class="streak-fire">🔥</div>
+      <div>
+        <div class="streak-num" id="sb-streak">0</div>
+        <div class="streak-lbl">day streak</div>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<!-- CONTENT -->
+<div class="content">
+
+  <!-- TODAY PAGE -->
+  <div class="page active" id="page-today">
+    <div class="ph">
+      <div>
+        <div class="ph-title">Today's Plan</div>
+        <div class="ph-sub" id="today-sub">Complete your sessions to keep your streak alive 🔥</div>
+      </div>
+      <div class="ph-right">
+        <span class="ph-day" id="today-dayname"></span>
+        <span id="today-date"></span>
+      </div>
+    </div>
+
+    <div class="today-layout">
+      <div class="sessions" id="sessions-container"></div>
+
+      <div class="side-panel">
+        <!-- Ring -->
+        <div class="panel-card">
+          <div class="panel-title">Today's Progress</div>
+          <div class="ring-wrap">
+            <div class="ring-container">
+              <svg width="110" height="110" viewBox="0 0 110 110">
+                <circle class="ring-bg" cx="55" cy="55" r="49.5"/>
+                <circle class="ring-fill" id="ring-fill" cx="55" cy="55" r="49.5"/>
+              </svg>
+              <div class="ring-label">
+                <div class="ring-pct" id="ring-pct">0%</div>
+                <div class="ring-sub">done</div>
+              </div>
+            </div>
+            <div class="tasks-sum" id="tasks-sum">
+              <strong>0</strong> of <strong id="total-t">0</strong> tasks done
+            </div>
+          </div>
+        </div>
+
+        <!-- Level -->
+        <div class="panel-card">
+          <div class="panel-title">Current Level</div>
+          <span class="level-badge phase-a1" id="cur-badge">A1</span>
+          <div style="font-size:12px;color:var(--mu2);" id="cur-level-txt">Month 1–2 · Beginner</div>
+          <div class="level-bar-wrap">
+            <div class="level-bar-fill" id="level-bar" style="width:0%;"></div>
+          </div>
+          <div class="level-days" id="level-days"></div>
+        </div>
+
+        <!-- Quick Resources -->
+        <div class="panel-card">
+          <div class="panel-title">Quick Links</div>
+          <div class="res-links">
+            <a class="res-link" href="https://learngerman.dw.com/en/nicos-weg/c-36519789" target="_blank"><span class="rl-icon">📺</span>DW Nicos Weg<span class="res-free">FREE</span></a>
+            <a class="res-link" href="https://www.duolingo.com" target="_blank"><span class="rl-icon">🦜</span>Duolingo<span class="res-free">FREE</span></a>
+            <a class="res-link" href="https://apps.ankiweb.net" target="_blank"><span class="rl-icon">🃏</span>Anki Cards<span class="res-free">FREE</span></a>
+            <a class="res-link" href="https://slowgerman.com" target="_blank"><span class="rl-icon">🎧</span>Slow German<span class="res-free">FREE</span></a>
+            <a class="res-link" href="https://www.youtube.com/@DeutschFuerEuch" target="_blank"><span class="rl-icon">▶️</span>Deutsch für Euch<span class="res-free">FREE</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CALENDAR PAGE -->
+  <div class="page" id="page-calendar">
+    <div class="ph">
+      <div>
+        <div class="ph-title">8-Month Calendar</div>
+        <div class="ph-sub">Click on any past day to see details · Green = studied ✅</div>
+      </div>
+    </div>
+
+    <div class="months-strip" id="months-strip"></div>
+
+    <div class="cal-controls">
+      <div class="cal-nav">
+        <button class="cal-btn" onclick="calPrev()">‹</button>
+        <div class="cal-month-lbl" id="cal-month-lbl">Month 1</div>
+        <button class="cal-btn" onclick="calNext()">›</button>
+      </div>
+      <span class="cal-phase" id="cal-phase-badge">A1</span>
+    </div>
+
+    <div class="cal-grid">
+      <div class="cal-wds">
+        <div class="cal-wd">Sun</div><div class="cal-wd">Mon</div><div class="cal-wd">Tue</div>
+        <div class="cal-wd">Wed</div><div class="cal-wd">Thu</div><div class="cal-wd">Fri</div><div class="cal-wd">Sat</div>
+      </div>
+      <div class="cal-days" id="cal-days"></div>
+    </div>
+
+    <div class="cal-legend">
+      <div class="leg-item"><div class="leg-dot" style="background:var(--grn);"></div>Studied</div>
+      <div class="leg-item"><div class="leg-dot" style="background:var(--acc);border-radius:50%;"></div>Today</div>
+      <div class="leg-item"><div class="leg-dot" style="background:var(--s3);"></div>Missed / upcoming</div>
+    </div>
+  </div>
+
+  <!-- PROGRESS PAGE -->
+  <div class="page" id="page-progress">
+    <div class="ph">
+      <div>
+        <div class="ph-title">My Progress</div>
+        <div class="ph-sub">Your A1 → B2 journey overview</div>
+      </div>
+    </div>
+
+    <div class="top-stats">
+      <div class="ts-card">
+        <div class="ts-lbl">Days Studied</div>
+        <div class="ts-val" id="s-days" style="color:var(--grn)">0</div>
+        <div class="ts-sub">out of 240 total days</div>
+      </div>
+      <div class="ts-card">
+        <div class="ts-lbl">Best Streak</div>
+        <div class="ts-val" id="s-streak" style="color:var(--acc)">0</div>
+        <div class="ts-sub">days in a row 🔥</div>
+      </div>
+      <div class="ts-card">
+        <div class="ts-lbl">Tasks Completed</div>
+        <div class="ts-val" id="s-tasks" style="color:var(--blu)">0</div>
+        <div class="ts-sub">total sessions done</div>
+      </div>
+    </div>
+
+    <div class="prog-blocks" id="prog-blocks"></div>
+
+    <div class="heatmap-wrap">
+      <div class="panel-title">240-Day Activity Map</div>
+      <div class="hm-grid" id="hm-grid"></div>
+      <div class="hm-legend">
+        Less
+        <div class="hm-cell" style="width:11px;height:11px;"></div>
+        <div class="hm-cell s1" style="width:11px;height:11px;"></div>
+        <div class="hm-cell s2" style="width:11px;height:11px;"></div>
+        <div class="hm-cell s3" style="width:11px;height:11px;"></div>
+        <div class="hm-cell s4" style="width:11px;height:11px;"></div>
+        More
+      </div>
+    </div>
+  </div>
+
+  <!-- SETTINGS PAGE -->
+  <div class="page" id="page-settings">
+    <div class="ph">
+      <div>
+        <div class="ph-title">Settings</div>
+        <div class="ph-sub">Customize your German learning journey</div>
+      </div>
+    </div>
+
+    <div class="settings-section">
+      <div class="settings-section-title">Journey Setup</div>
+      <div class="settings-card">
+
+        <!-- Starting Level -->
+        <div class="setting-row">
+          <div>
+            <div class="setting-label">Starting Level</div>
+            <div class="setting-desc">Where are you beginning your journey?</div>
+          </div>
+          <div class="level-selector" id="level-selector">
+            <button class="level-btn" data-level="0" onclick="selectLevel(0)">A1</button>
+            <button class="level-btn" data-level="1" onclick="selectLevel(1)">A2</button>
+            <button class="level-btn" data-level="2" onclick="selectLevel(2)">B1</button>
+            <button class="level-btn" data-level="3" onclick="selectLevel(3)">B2</button>
+          </div>
+        </div>
+
+        <!-- Start Date -->
+        <div class="setting-row">
+          <div>
+            <div class="setting-label">Journey Start Date</div>
+            <div class="setting-desc">When did (or will) you begin studying?</div>
+          </div>
+          <input class="date-input" type="date" id="start-date-input" />
+        </div>
+
+        <div>
+          <button class="save-btn" onclick="saveSettings()">💾 Save Changes</button>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="settings-section">
+      <div class="settings-section-title">Plan Overview</div>
+      <div class="settings-info" id="plan-overview"></div>
+    </div>
+
+    <div class="settings-section">
+      <div class="settings-section-title">Danger Zone</div>
+      <div class="settings-card">
+        <div class="setting-row">
+          <div>
+            <div class="setting-label">Reset All Progress</div>
+            <div class="setting-desc">Clears all checked tasks and streak data. Cannot be undone.</div>
+          </div>
+          <button class="reset-btn" onclick="resetProgress()">🗑 Reset Progress</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /content -->
+</div><!-- /app -->
+
+<div class="toast" id="toast">
+  <span id="toast-icon">✅</span>
+  <span id="toast-msg">Done!</span>
+</div>
+
+<script>
+// ─── CONFIG ───────────────────────────────────────────────────
+const TOTAL_DAYS = 240;
+
+// Starting level index (0=A1, 1=A2, 2=B1, 3=B2)
+// This offsets which phase you start in
+function getStartLevel() {
+  return parseInt(localStorage.getItem('dg_start_level') || '0');
+}
+
+// Start date: saved in localStorage so it persists
+let START_DATE = (() => {
+  let s = localStorage.getItem('dg_start');
+  if (s) return new Date(s);
+  const d = new Date(); d.setHours(0,0,0,0);
+  localStorage.setItem('dg_start', d.toISOString());
+  return d;
+})();
+
+const PHASES = [
+  { name:'A1', months:'1–2', days:[1,60],   color:'var(--a1c)', cls:'phase-a1',
+    skills:['Alphabet & pronunciation','Numbers & greetings','Basic sentences (ich bin…)','Colors, family, days'] },
+  { name:'A2', months:'3–4', days:[61,120],  color:'var(--a2c)', cls:'phase-a2',
+    skills:['Past tense (Perfekt)','Asking questions','Daily life vocabulary','Write a simple email'] },
+  { name:'B1', months:'5–6', days:[121,180], color:'var(--b1c)', cls:'phase-b1',
+    skills:['Expressing opinions','Ausbildung vocabulary','Future tense','Slow podcast comprehension'] },
+  { name:'B2', months:'7–8', days:[181,240], color:'var(--b2c)', cls:'phase-b2',
+    skills:['Complex grammar (Konjunktiv)','Ausbildung interview prep','Mock B2 exam practice','Native-speed listening'] },
+];
+
+const SESSIONS = [
+  { id:'morning',   name:'🌅 Morning Block',   color:'var(--a1c)', time:'20 min',
+    tasks:[{id:'duolingo', label:'Duolingo — 1 lesson', mins:20}] },
+  { id:'midmorning',name:'📺 Learning Block',  color:'var(--blu)',  time:'45 min',
+    tasks:[{id:'nicos',    label:'DW Nicos Weg — 1 episode', mins:25},
+           {id:'nicos_ex', label:'Episode exercises',         mins:20}] },
+  { id:'afternoon', name:'✍️ Writing Block',   color:'var(--a2c)', time:'30 min',
+    tasks:[{id:'write5',   label:"Write 5 sentences with today's words", mins:30}] },
+  { id:'evening',   name:'🎧 Listening Block', color:'var(--prp)',  time:'30 min',
+    tasks:[{id:'podcast',  label:'German podcast or YouTube (passive)', mins:30}] },
+  { id:'night',     name:'🃏 Night Revision',  color:'var(--grn)',  time:'25 min',
+    tasks:[{id:'anki',    label:'Anki flashcards review', mins:20},
+           {id:'journal', label:'Write 1 German sentence in diary', mins:5}] },
+];
+
+// All tasks flat
+const ALL_TASKS = SESSIONS.flatMap(s => s.tasks);
+
+// ─── STORAGE ──────────────────────────────────────────────────
+function getData() { return JSON.parse(localStorage.getItem('dg_data')||'{}'); }
+function saveData(d){ localStorage.setItem('dg_data', JSON.stringify(d)); }
+function dateKey(d){ return `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`; }
+function todayKey(){ return dateKey(new Date()); }
+
+function getTodayTasks(){ const d=getData(); return d[todayKey()]||{}; }
+
+function toggleTask(id){
+  const data=getData(), key=todayKey();
+  if(!data[key]) data[key]={};
+  const was = data[key][id]||false;
+  data[key][id] = !was;
+  saveData(data);
+  showToast(!was?'✅':'↩️', !was?'Task done! Keep going 💪':'Task unchecked');
+  renderToday();
+  if(document.getElementById('page-progress').classList.contains('active')) renderProgress();
+  if(document.getElementById('page-calendar').classList.contains('active')){ renderMiniStrip(); renderCal(); }
+}
+
+function isDayStudied(d){
+  const data=getData(), k=dateKey(d), dd=data[k];
+  return dd && Object.values(dd).some(v=>v===true);
+}
+
+function dayTasksDone(d){
+  const data=getData(), k=dateKey(d), dd=data[k]||{};
+  return Object.values(dd).filter(v=>v===true).length;
+}
+
+function calcStreak(){
+  let s=0;
+  const today=new Date(); today.setHours(0,0,0,0);
+  for(let i=0;i<TOTAL_DAYS;i++){
+    const d=new Date(today); d.setDate(d.getDate()-i);
+    if(d<START_DATE) break;
+    if(isDayStudied(d)) s++;
+    else if(i>0) break;
+  }
+  return s;
+}
+
+function bestStreak(){
+  let best=0,cur=0;
+  const today=new Date(); today.setHours(0,0,0,0);
+  for(let i=0;i<TOTAL_DAYS;i++){
+    const d=new Date(START_DATE); d.setDate(d.getDate()+i);
+    if(d>today) break;
+    if(isDayStudied(d)){cur++;best=Math.max(best,cur);}else cur=0;
+  }
+  return best;
+}
+
+function totalStudied(){
+  let c=0; const today=new Date(); today.setHours(0,0,0,0);
+  for(let i=0;i<TOTAL_DAYS;i++){
+    const d=new Date(START_DATE); d.setDate(d.getDate()+i);
+    if(d>today) break;
+    if(isDayStudied(d)) c++;
+  }
+  return c;
+}
+
+function totalTasksDone(){
+  const data=getData(); let c=0;
+  for(const k of Object.keys(data)) c+=Object.values(data[k]).filter(v=>v===true).length;
+  return c;
+}
+
+function getCurrentPhase(){
+  const today=new Date(); today.setHours(0,0,0,0);
+  const daysElapsed=Math.max(0, Math.floor((today-START_DATE)/86400000));
+  const startLvl=getStartLevel();
+  const phaseIdx=Math.min(3, startLvl + Math.floor(daysElapsed/60));
+  const p=PHASES[phaseIdx];
+  const dayInPhase=(daysElapsed % 60);
+  return {p, dayInPhase, phaseIdx};
+}
+
+// ─── TODAY PAGE ───────────────────────────────────────────────
+function renderToday(){
+  const today=new Date();
+  const DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  const MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  document.getElementById('today-dayname').textContent = DAYS[today.getDay()];
+  document.getElementById('today-date').textContent = `${today.getDate()} ${MONTHS[today.getMonth()]} ${today.getFullYear()}`;
+
+  const tasks=getTodayTasks();
+  const doneCount=ALL_TASKS.filter(t=>tasks[t.id]).length;
+  const total=ALL_TASKS.length;
+
+  // Build sessions
+  const container=document.getElementById('sessions-container');
+  container.innerHTML='';
+  SESSIONS.forEach(s=>{
+    const block=document.createElement('div');
+    block.className='session-block';
+    block.innerHTML=`
+      <div class="session-hd">
+        <div class="s-dot" style="background:${s.color}"></div>
+        <div class="s-name">${s.name}</div>
+        <div class="s-time">⏱ ${s.time}</div>
+      </div>
+      <div class="s-tasks">
+        ${s.tasks.map(t=>`
+          <div class="task-row ${tasks[t.id]?'done':''}" onclick="toggleTask('${t.id}')">
+            <div class="task-cb">${tasks[t.id]?'✓':''}</div>
+            <div class="task-lbl">${t.label}</div>
+            <div class="task-mins">⏱ ${t.mins}m</div>
+          </div>
+        `).join('')}
+      </div>`;
+    container.appendChild(block);
+  });
+
+  // Ring (r=49.5 → circumference = 2π×49.5 ≈ 310.9)
+  const circ=310.9;
+  const pct=total>0?Math.round(doneCount/total*100):0;
+  document.getElementById('ring-fill').style.strokeDashoffset = circ-(pct/100)*circ;
+  document.getElementById('ring-pct').textContent = pct+'%';
+  document.getElementById('tasks-sum').innerHTML = `<strong>${doneCount}</strong> of <strong>${total}</strong> tasks done`;
+  const totalEl=document.getElementById('total-t');
+  if(totalEl) totalEl.textContent = total;
+
+  // Update logo subtitle
+  const sl=getStartLevel();
+  const lvlNames=['A1','A2','B1','B2'];
+  const logoSub=document.getElementById('logo-sub');
+  if(logoSub) logoSub.textContent=`${lvlNames[sl]} → B2 Journey`;
+
+  // Level
+  const {p,dayInPhase,phaseIdx}=getCurrentPhase();
+  const badge=document.getElementById('cur-badge');
+  if(badge){ badge.textContent=p.name; badge.className='level-badge '+p.cls; }
+  const LEVEL_DESC=['Beginner','Elementary','Intermediate','Upper-Intermediate'];
+  const curLvlTxt=document.getElementById('cur-level-txt');
+  if(curLvlTxt) curLvlTxt.textContent=`Month ${p.months} · ${LEVEL_DESC[phaseIdx]||''}`;
+  const pp=Math.min(100,Math.max(0,(dayInPhase/59)*100));
+  const lvlBar=document.getElementById('level-bar');
+  if(lvlBar) lvlBar.style.cssText=`width:${pp}%;background:${p.color};`;
+  const lvlDays=document.getElementById('level-days');
+  if(lvlDays){
+    const weeksLeft=Math.ceil((59-dayInPhase)/7);
+    lvlDays.textContent=`~${weeksLeft} week${weeksLeft===1?'':'s'} left in ${p.name}`;
+  }
+
+  // Sub
+  const todaySub=document.getElementById('today-sub');
+  if(todaySub) todaySub.textContent = doneCount===total&&total>0
+    ? '🎉 All done for today! Amazing work!'
+    : `${total-doneCount} task${total-doneCount===1?'':'s'} remaining today`;
+
+  // Streak
+  const sbStreak=document.getElementById('sb-streak');
+  if(sbStreak) sbStreak.textContent = calcStreak();
+}
+
+// ─── CALENDAR PAGE ────────────────────────────────────────────
+let calViewMonth=0;
+
+function renderMiniStrip(){
+  const strip=document.getElementById('months-strip');
+  strip.innerHTML='';
+  const today=new Date(); today.setHours(0,0,0,0);
+  for(let m=0;m<8;m++){
+    const ms=new Date(START_DATE); ms.setDate(1); ms.setMonth(ms.getMonth()+m);
+    const me=new Date(ms.getFullYear(),ms.getMonth()+1,0);
+    let sd=0,td=0;
+    for(let d=new Date(ms);d<=me;d.setDate(d.getDate()+1)){
+      const day=new Date(d); day.setHours(0,0,0,0);
+      if(day>today) break;
+      if(day>=START_DATE){td++;if(isDayStudied(day))sd++;}
+    }
+    const pct=td>0?Math.round(sd/td*100):0;
+    const card=document.createElement('div');
+    card.className='mini-mo'+(m===calViewMonth?' act':'');
+    card.innerHTML=`
+      <div class="mini-mo-name">${ms.toLocaleString('default',{month:'short'})}</div>
+      <div class="mini-mo-bar"><div class="mini-mo-fill" style="width:${pct}%"></div></div>
+      <div class="mini-mo-pct">${pct}%</div>`;
+    card.addEventListener('click',()=>{ calViewMonth=m; renderMiniStrip(); renderCal(); });
+    strip.appendChild(card);
+  }
+}
+
+function getPhaseForDay(dayNum){
+  for(const p of PHASES) if(dayNum>=p.days[0]&&dayNum<=p.days[1]) return p;
+  return dayNum<1?PHASES[0]:PHASES[3];
+}
+
+function renderCal(){
+  const sd=new Date(START_DATE); sd.setDate(1);
+  const vd=new Date(sd); vd.setMonth(vd.getMonth()+calViewMonth);
+  document.getElementById('cal-month-lbl').textContent=vd.toLocaleString('default',{month:'long',year:'numeric'});
+
+  const today=new Date(); today.setHours(0,0,0,0);
+  const firstDay=new Date(vd.getFullYear(),vd.getMonth(),1);
+  const lastDay=new Date(vd.getFullYear(),vd.getMonth()+1,0);
+
+  // Phase badge for middle of month
+  const mid=new Date(vd.getFullYear(),vd.getMonth(),15);
+  const daysFromStart=Math.max(0,Math.floor((mid-START_DATE)/86400000));
+  const midPhaseIdx=Math.min(3, getStartLevel() + Math.floor(daysFromStart/60));
+  const phase=PHASES[midPhaseIdx];
+  const pb=document.getElementById('cal-phase-badge');
+  pb.textContent=`${phase.name} — Month ${phase.months}`;
+  pb.className='cal-phase '+phase.cls;
+
+  const container=document.getElementById('cal-days');
+  container.innerHTML='';
+
+  // Empty offset
+  for(let i=0;i<firstDay.getDay();i++){
+    const e=document.createElement('div'); e.className='cal-day empty'; container.appendChild(e);
+  }
+
+  for(let d=1;d<=lastDay.getDate();d++){
+    const date=new Date(vd.getFullYear(),vd.getMonth(),d); date.setHours(0,0,0,0);
+    const isToday=date.getTime()===today.getTime();
+    const isFuture=date>today;
+    const inRange=date>=START_DATE&&date<=new Date(START_DATE.getTime()+TOTAL_DAYS*86400000);
+    const studied=inRange&&!isFuture&&isDayStudied(date);
+    const done=inRange&&!isFuture?dayTasksDone(date):0;
+
+    const cell=document.createElement('div');
+    cell.className='cal-day'+(isToday?' today-d':'')+(isFuture||!inRange?' future-d':'')+(studied?' studied-d':'');
+    cell.innerHTML=`
+      <div class="cal-dn">${d}</div>
+      <div class="cal-dots">
+        ${ALL_TASKS.map(t=>{
+          const data=getData(), k=dateKey(date);
+          const ok=data[k]&&data[k][t.id];
+          return `<div class="c-dot ${ok?'done':''}"></div>`;
+        }).join('')}
+      </div>
+      <div class="cal-check">${studied?'✓':''}</div>
+      ${isToday?'<div class="today-dot"></div>':''}`;
+
+    if(!isFuture&&inRange){
+      cell.addEventListener('click',()=>{
+        const MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+        showToast(
+          studied?'✅':'📅',
+          studied?`${d} ${MONTHS[date.getMonth()]} — You studied! (${done}/${ALL_TASKS.length} tasks)`:`${d} ${MONTHS[date.getMonth()]} — Not studied yet`
+        );
+      });
+    }
+    container.appendChild(cell);
+  }
+}
+
+function calPrev(){ if(calViewMonth>0){calViewMonth--;renderMiniStrip();renderCal();} }
+function calNext(){ if(calViewMonth<7){calViewMonth++;renderMiniStrip();renderCal();} }
+
+// ─── PROGRESS PAGE ────────────────────────────────────────────
+function renderProgress(){
+  document.getElementById('s-days').textContent=totalStudied();
+  document.getElementById('s-streak').textContent=bestStreak();
+  document.getElementById('s-tasks').textContent=totalTasksDone();
+
+  const today=new Date(); today.setHours(0,0,0,0);
+  const daysElapsed=Math.max(0,Math.floor((today-START_DATE)/86400000));
+  const startLvl=getStartLevel();
+  // Convert to absolute day number (1-240) for phase comparison
+  const dayNum=Math.min(240, startLvl*60 + daysElapsed + 1);
+  const container=document.getElementById('prog-blocks');
+  container.innerHTML='';
+
+  PHASES.forEach(ph=>{
+    const[start,end]=ph.days;
+    let studiedDays=0;
+    for(let i=start;i<=end;i++){
+      const d=new Date(START_DATE); d.setDate(d.getDate()+i-1); d.setHours(0,0,0,0);
+      if(d<=today&&isDayStudied(d)) studiedDays++;
+    }
+    const total=end-start+1;
+    const pct=Math.round(studiedDays/total*100);
+    const isActive=dayNum>=start&&dayNum<=end;
+    const isDone=dayNum>end;
+
+    const card=document.createElement('div'); card.className='prog-card';
+    card.innerHTML=`
+      <div class="prog-card-hd">
+        <span class="level-badge ${ph.cls}">${ph.name}</span>
+        <div class="prog-card-title">${isDone?'✅ Completed':isActive?'🔥 In Progress':'⏳ Upcoming'}</div>
+        <div class="prog-card-mo">Month ${ph.months}</div>
+      </div>
+      <div class="prog-card-body">
+        <div class="big-bar"><div class="big-bar-fill" style="width:${pct}%;background:${ph.color};"></div></div>
+        <div class="big-bar-stats">
+          <span><strong>${studiedDays}</strong> days studied</span>
+          <span><strong>${pct}%</strong> complete</span>
+          <span><strong>${total}</strong> total days</span>
+        </div>
+        <div class="skills-list">
+          ${ph.skills.map((sk,i)=>{
+            let sp=0;
+            if(isDone) sp=100;
+            else if(isActive){
+              const prog=(dayNum-start)/(end-start);
+              sp=Math.min(100,Math.max(0,Math.round(prog*100-(i*8)+(studiedDays/total*30))));
+            }
+            return `<div class="skill-item">
+              <div class="sk-name">${sk}</div>
+              <div class="sk-bar"><div class="sk-fill" style="width:${sp}%;background:${ph.color};"></div></div>
+              <div class="sk-pct">${sp}%</div>
+            </div>`;
+          }).join('')}
+        </div>
+      </div>`;
+    container.appendChild(card);
+  });
+
+  // Heatmap
+  const hm=document.getElementById('hm-grid'); hm.innerHTML='';
+  for(let i=0;i<TOTAL_DAYS;i++){
+    const d=new Date(START_DATE); d.setDate(d.getDate()+i); d.setHours(0,0,0,0);
+    const cell=document.createElement('div'); cell.className='hm-cell';
+    if(d<=today){
+      const done=dayTasksDone(d);
+      if(done===0) cell.className='hm-cell';
+      else if(done<=2) cell.className='hm-cell s1';
+      else if(done<=4) cell.className='hm-cell s2';
+      else if(done<=6) cell.className='hm-cell s3';
+      else cell.className='hm-cell s4';
+    }
+    hm.appendChild(cell);
+  }
+}
+
+// ─── UI ──────────────────────────────────────────────────────
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  document.querySelectorAll('.mob-btn').forEach(n=>n.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(n=>{
+    if(n.getAttribute('onclick')==='showPage(\''+id+'\')') n.classList.add('active');
+  });
+  const mobBtn=document.getElementById('mob-'+id);
+  if(mobBtn) mobBtn.classList.add('active');
+  if(id==='calendar'){ renderMiniStrip(); renderCal(); }
+  if(id==='progress'){ renderProgress(); }
+  if(id==='settings'){ renderSettings(); }
+}
+
+// ─── SETTINGS PAGE ────────────────────────────────────────────
+let _pendingLevel = null;
+
+function renderSettings(){
+  // Set date input
+  const inp = document.getElementById('start-date-input');
+  const d = new Date(START_DATE);
+  inp.value = d.toISOString().split('T')[0];
+
+  // Highlight current level
+  const lvl = getStartLevel();
+  _pendingLevel = lvl;
+  refreshLevelBtns();
+
+  // Plan overview
+  updatePlanOverview();
+}
+
+function selectLevel(idx){
+  _pendingLevel = idx;
+  refreshLevelBtns();
+  updatePlanOverview();
+}
+
+const LEVEL_SEL_CLASSES = ['sel-a1','sel-a2','sel-b1','sel-b2'];
+function refreshLevelBtns(){
+  document.querySelectorAll('.level-selector .level-btn').forEach((btn,i)=>{
+    btn.className = 'level-btn';
+    if(i === _pendingLevel) btn.classList.add(LEVEL_SEL_CLASSES[i]);
+  });
+}
+
+function updatePlanOverview(){
+  const lvl = _pendingLevel !== null ? _pendingLevel : getStartLevel();
+  const inp = document.getElementById('start-date-input');
+  const dateVal = inp ? inp.value : null;
+  const sd = dateVal ? new Date(dateVal) : new Date(START_DATE);
+  sd.setHours(0,0,0,0);
+
+  const startOffset = lvl > 0 ? PHASES[lvl-1].days[1] : 0;
+  const lines = PHASES.slice(lvl).map((ph,i) => {
+    const phStart = new Date(sd);
+    const daysIn = ph.days[0] - 1 - startOffset;
+    phStart.setDate(phStart.getDate() + daysIn);
+    const phEnd = new Date(sd);
+    const daysEnd = ph.days[1] - 1 - startOffset;
+    phEnd.setDate(phEnd.getDate() + daysEnd);
+    const MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    const fmt = d => `${d.getDate()} ${MONTHS[d.getMonth()]} ${d.getFullYear()}`;
+    return `<strong>${ph.name}</strong> — ${fmt(phStart)} → ${fmt(phEnd)} (${ph.days[1]-ph.days[0]+1} days)`;
+  });
+
+  document.getElementById('plan-overview').innerHTML =
+    `Starting at <strong>${PHASES[lvl].name}</strong>. Your plan:<br><br>` + lines.join('<br>');
+}
+
+function saveSettings(){
+  const inp = document.getElementById('start-date-input');
+  if(inp.value){
+    const nd = new Date(inp.value); nd.setHours(0,0,0,0);
+    localStorage.setItem('dg_start', nd.toISOString());
+    START_DATE = nd;
+  }
+  if(_pendingLevel !== null){
+    localStorage.setItem('dg_start_level', String(_pendingLevel));
+  }
+  showToast('✅','Settings saved!');
+  renderToday();
+  updatePlanOverview();
+}
+
+function resetProgress(){
+  if(!confirm('Reset ALL progress? This cannot be undone.')) return;
+  localStorage.removeItem('dg_data');
+  showToast('🗑','Progress reset.');
+  renderToday();
+  renderSettings();
+}
+
+
+let toastTmr;
+function showToast(icon,msg){
+  clearTimeout(toastTmr);
+  document.getElementById('toast-icon').textContent=icon;
+  document.getElementById('toast-msg').textContent=msg;
+  const t=document.getElementById('toast');
+  t.classList.add('show');
+  toastTmr=setTimeout(()=>t.classList.remove('show'),2800);
+}
+
+// ─── INIT ─────────────────────────────────────────────────────
+renderToday();
+</script>
+<nav class="mobile-nav" id="mobile-nav">
+  <div class="mobile-nav-inner">
+    <button class="mob-btn active" id="mob-today" onclick="showPage('today')">
+      <span class="mob-icon">☀️</span>Today
+    </button>
+    <button class="mob-btn" id="mob-calendar" onclick="showPage('calendar')">
+      <span class="mob-icon">📅</span>Calendar
+    </button>
+    <button class="mob-btn" id="mob-progress" onclick="showPage('progress')">
+      <span class="mob-icon">📊</span>Progress
+    </button>
+    <button class="mob-btn" id="mob-settings" onclick="showPage('settings')">
+      <span class="mob-icon">⚙️</span>Settings
+    </button>
+  </div>
+</nav>
+</body>
+</html>
